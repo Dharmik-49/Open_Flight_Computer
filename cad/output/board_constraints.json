@@ -1,0 +1,137 @@
+{
+  "fc_outline": {
+    "max_length_mm": 245.0,
+    "max_width_mm": 95.0,
+    "keep_outs": {
+      "gas_free_bulkhead_pass_throughs": {
+        "min_distance_from_edge_mm": 5.0,
+        "description": "Keep-out zone around pyro terminal pass-throughs and GPS window"
+      },
+      "sled_standoff_positions": {
+        "min_distance_from_edge_mm": 3.0,
+        "description": "Minimum distance from board edges to standoff holes"
+      }
+    },
+    "gps_window": {
+      "diameter_mm": 20.0,
+      "position": {
+        "x_mm": 30.0,
+        "y_mm": 0.0,
+        "description": "Circular window for GPS patch antenna"
+      }
+    },
+    "baro_ports": {
+      "count": 2,
+      "diameter_mm": 3.0,
+      "positions": [
+        {"x_mm": -7.5, "y_mm": 12.0, "description": "Port 1: left-forward"},
+        {"x_mm": 7.5, "y_mm": 12.0, "description": "Port 2: right-forward"}
+      ],
+      "description": "2x static pressure ports on forward bulkhead"
+    }
+  },
+  "fcm_annulus": {
+    "outer_diameter_mm": 74.8,
+    "inner_diameter_mm": 28.2,
+    "annulus_area_mm2": 3769.8,
+    "servo_mount": {
+      "pcd_mm": 70.0,
+      "hole_diameter_mm": 3.5,
+      "count": 4,
+      "description": "Pitch circle diameter for 4 servo mounting holes"
+    },
+    "standoff_mount": {
+      "pcd_mm": 68.0,
+      "hole_diameter_mm": 3.0,
+      "count": 4,
+      "description": "Pitch circle for standoffs mounting to centering rings"
+    },
+    "pushrod_exit_angle_deg": 20.0
+  },
+  "fc_holder": {
+    "overall_length_mm": 245.0,
+    "overall_width_mm": 95.0,
+    "overall_height_mm": 110.0,
+    "board_envelope": {
+      "length_mm": 140.0,
+      "width_mm": 60.0,
+      "height_mm": 25.0
+    },
+    "lipo_envelope": {
+      "length_mm": 95.0,
+      "width_mm": 35.0,
+      "height_mm": 25.0
+    },
+    "retention": {
+      "foam_pocket_height_mm": 5.0,
+      "strap_count": 2
+    },
+    "switch_mounts": {
+      "logic_arm": {
+        "diameter_mm": 16.0,
+        "x_mm": 80.0,
+        "y_mm": 0.0
+      },
+      "pyro_arm": {
+        "diameter_mm": 16.0,
+        "x_mm": -80.0,
+        "y_mm": 0.0
+      }
+    },
+    "pyro_terminals": {
+      "diameter_mm": 2.5,
+      "spacing_mm": 6.0,
+      "row_count": 2,
+      "row_positions": {
+        "row1_x_mm": -8.0,
+        "row2_x_mm": 8.0,
+        "y_mm": 0.0
+      }
+    },
+    "standoffs": {
+      "pcd_mm": 68.0,
+      "hole_diameter_mm": 3.0,
+      "count": 4,
+      "x_positions_mm": [-70.0, 70.0],
+      "y_positions_mm": [-42.5, 42.5]
+    }
+  },
+  "airframe": {
+    "tube_id_mm": 75.0,
+    "tube_od_mm": 79.0,
+    "tube_length_mm": 600.0,
+    "motor_mount": {
+      "id_mm": 24.0,
+      "od_mm": 28.0,
+      "length_mm": 120.0
+    },
+    "centering_ring": {
+      "id_mm": 28.2,
+      "od_mm": 74.8,
+      "thickness_mm": 3.0
+    },
+    "rail_buttons": {
+      "diameter_mm": 12.0,
+      "protrusion_mm": 8.0,
+      "tail_x_mm": -292.0,
+      "nose_x_mm": 292.0,
+      "y_mm": 0.0
+    },
+    "nose_cone": {
+      "type": "ogive",
+      "length_mm": 120.0,
+      "base_radius_mm": 39.5,
+      "shoulder_radius_mm": 73.5,
+      "lateral_area_mm2": 27646.2
+    },
+    "shock_cord": {
+      "diameter_mm": 6.0,
+      "anchor_hole_diameter_mm": 9.0,
+      "anchor_radius_mm": 36.5
+    },
+    "recovery_bay": {
+      "length_mm": 80.0,
+      "diameter_mm": 75.0
+    }
+  }
+}
