@@ -1,0 +1,77 @@
+name: CI
+
+on: [pull_request, push]
+
+jobs:
+  scaffold_checks:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Check safe baselines
+      run: |
+        set -e
+        # Ensure Python is available
+        python --version
+        pip install -r requirements.txt
+        # Verify ENV.md structure
+        grep -q "Trimesh 5.2.5" docs/ENV.md
+        # Verify Makefile tooling paths
+        cat Makefile | grep -i "kicad-cli.*10.0" && cat Makefile | grep -i "blender.*5.3"
+    - name: Git checks
+      run: |
+        gh auth status
+        git lfs version
+    - name: Pinmap consistency
+      run: |
+        python hardware/scripts/regen_pinmap.py
+        git diff --exit-code hardware/pinmap.yaml
+
+  pcb-cad:
+    runs-on: ubuntu-latest
+    container: kicad/kicad:8.0
+    if: |
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/phase/')) ||
+      (github.event_name == 'pull_request')
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Install deps
+      run: pip install -r requirements.txt
+    - name: Read files
+      run: cat hardware/kicad/fc_board/*.kicad_pcb
+    - name: ERC/DRC
+      run: kicad-cli pcb check erc drc --strict hardware/kicad/fc_board/*.kicad_pcb
+    - name: Sim
+      run: kicad-cli pro sim --dc # Add real paths
+    - name: Regen outputs
+      run: |
+        kicad-cli pcb export bom --output output/bom.xml
+        git diff --exit-code output/bom.xml
+        git ls-files --others --exclude-standard -- output/
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Setup PIO
+      run: pio -v --install-dir /opt/pio && pio --version
+    - name: Native tests
+      run: pio test -e esp32dev -d firmware/ -- -q
+    - name: Coverage
+      run: pio test -e esp32dev -d firmware/ && (cd firmware && grep -q "80%" test_report.xml)
+
+  cad:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Install deps
+      run: pip install -r requirements.txt
+    - name: Run CAD generation
+      run: make cad
+    - name: Check output
+      run: '[ -f output/cad/*.step ]'
+
+  # Add more jobs later (sim_viz, spice, etc.)

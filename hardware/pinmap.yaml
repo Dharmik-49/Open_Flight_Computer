@@ -1,0 +1,57 @@
+# ESP32 DevKit V1 30-pin Pin Map
+# Single source of truth for all GPIO assignments.
+# Generated/verified in Phase 1; downstream files regenerated from this YAML.
+
+# I2C
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+# GPS UART2
+gps_uart2:
+  rx: GPIO16  # <- GPS TX
+  tx: GPIO17  # -> GPS RX
+
+# Servos (LEDC 50 Hz)
+servos:
+  - pin: GPIO18
+  - pin: GPIO19
+  - pin: GPIO23
+  - pin: GPIO25
+
+# Firmware control pins
+servo_en: GPIO13      # active-high; requires self-test + logic-ARM + pad gyro-cal
+pyro_arm_en: GPIO27   # active-high; 10 kΩ pull-down
+pyro1_fire: GPIO32    # active-high; 10 kΩ pull-down → Q_P1 gate
+pyro2_fire: GPIO33    # active-high; 10 kΩ pull-down → Q_P2 gate
+
+# ADC inputs
+vbat_adc: GPIO34      # divider 100k/47k + 100nF; emits PWM at boot → ignored until boot completes
+pyro1_cont_adc: GPIO35  # continuity sense ≤ 1 mA into pyro channel
+pyro2_cont_adc: GPIO36  # continuity sense ≤ 1 mA into pyro channel
+
+# Arm logic
+arm_logic: GPIO39     # input-only; **needs external 10 kΩ pull-up**
+
+# Pyro rail sense
+pyro_rail_sense: GPIO14   # input via high-impedance divider; emits PWM at boot → ignored until boot completes
+
+# Status I/O
+status_led: GPIO26
+buzzer: GPIO4   # via NPN transistor
+
+# Avoided pins (strapping/flash/UART0)
+avoided:
+  - GPIO0   # strapping
+  - GPIO2   # strapping
+  - GPIO5   # strapping
+  - GPIO12  # strapping
+  - GPIO15  # strapping
+  - GPIO6   # flash
+  - GPIO7   # flash
+  - GPIO8   # flash
+  - GPIO9   # flash
+  - GPIO10  # flash
+  - GPIO11  # flash
+  - GPIO1   # UART0
+  - GPIO3   # UART0
